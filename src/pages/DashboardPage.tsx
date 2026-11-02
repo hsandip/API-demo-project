@@ -15,7 +15,6 @@ import { ConfirmDialog } from '../components/ConfirmDialog'
 import type { ToastData } from '../components/Toast'
 import { Button } from '@/components/ui/button'
 import { toast as sonnerToast } from 'sonner'
-import { ThemeProvider } from '../context/ThemeContext'
 
 type ViewMode = 'table' | 'grid'
 
@@ -202,7 +201,6 @@ export function DashboardPage() {
   }
 
   return (
-    <ThemeProvider>
       <div className="mx-auto max-w-275 px-4 pt-5 pb-12 sm:px-6 sm:pt-8 sm:pb-16">
         <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -322,6 +320,5 @@ export function DashboardPage() {
         />
       )}
       </div>
-    </ThemeProvider>
   )
 }

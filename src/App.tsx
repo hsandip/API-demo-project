@@ -7,7 +7,11 @@ import { LoginPage } from './pages/LoginPage'
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
 import { DashboardPage } from './pages/DashboardPage'
+import { AboutPage } from './pages/AboutPage'
+import { BlogPage } from './pages/BlogPage'
+import { SettingsPage } from './pages/SettingsPage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { MainLayout } from './components/MainLayout'
 import { Toaster } from '@/components/ui/sonner'
 
 function App() {
@@ -16,12 +20,20 @@ function App() {
       <AuthProvider>
         <BrowserRouter>
           <Routes>
+            {/* Public routes */}
             <Route path="/login" element={<LoginPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
+
+            {/* Protected routes */}
             <Route element={<ProtectedRoute />}>
-              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/dashboard" element={<MainLayout><DashboardPage /></MainLayout>} />
+              <Route path="/about" element={<MainLayout><AboutPage /></MainLayout>} />
+              <Route path="/blog" element={<MainLayout><BlogPage /></MainLayout>} />
+              <Route path="/settings" element={<MainLayout><SettingsPage /></MainLayout>} />
             </Route>
+
+            {/* Redirects and 404 */}
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
