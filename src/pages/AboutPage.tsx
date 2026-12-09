@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { useNavigate } from 'react-router-dom'
+import { LearningHub } from '@/features/learning/LearningHub'
 
 export function AboutPage() {
   const navigate = useNavigate()
@@ -77,6 +78,8 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+
+      <LearningHub />
 
       <section className="flex gap-3">
         <Button onClick={() => navigate('/dashboard')}>

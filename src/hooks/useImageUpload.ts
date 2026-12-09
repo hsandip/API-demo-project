@@ -92,7 +92,7 @@ export function useImageUpload({
       const apiError = error instanceof ApiError ? error : new ApiError('Upload failed.', 0)
       setUploadError(apiError)
       setStatus('error')
-      onNotify({ type: 'error', message: `Upload failed (${apiError.status || 'network error'}).` })
+      onNotify({ type: 'error', message: apiError.status ? `Upload failed (${apiError.status}).` : 'Upload failed.' })
     }
   }
 
@@ -121,7 +121,7 @@ export function useImageUpload({
     } catch (error) {
       const apiError = error instanceof ApiError ? error : new ApiError('Delete failed.', 0)
       setStatus('success')
-      onNotify({ type: 'error', message: `Delete failed (${apiError.status || 'network error'}).` })
+      onNotify({ type: 'error', message: apiError.status ? `Delete failed (${apiError.status}).` : 'Delete failed.' })
     }
   }
 

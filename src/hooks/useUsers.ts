@@ -36,7 +36,7 @@ export function useUsers() {
     reloadToken,
   ]
 
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey,
     queryFn: async () => {
       const result = await usersApi.list({
@@ -55,7 +55,6 @@ export function useUsers() {
   const users = data?.users ?? []
   const total = data?.total ?? 0
   const totalPages = data?.totalPages ?? 1
-  const loadError = error ? (error instanceof Error ? error.message : 'Failed to load users') : ''
 
   // Mark as loaded after first successful fetch
   useEffect(() => {
@@ -161,7 +160,6 @@ export function useUsers() {
     page,
     perPage,
     isLoading: !hasLoadedOnceRef.current && isLoading,
-    loadError,
     searchInput,
     gender,
     sortBy: hasUserSorted ? sortBy : null,

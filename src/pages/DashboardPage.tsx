@@ -40,7 +40,6 @@ export function DashboardPage() {
     page,
     perPage,
     isLoading,
-    loadError,
     searchInput,
     gender,
     sortBy,
@@ -234,16 +233,7 @@ export function DashboardPage() {
 
       {isLoading && <p className="py-12 text-center text-muted-foreground">Loading users…</p>}
 
-      {!isLoading && loadError && (
-        <div className="py-8 text-center text-destructive">
-          <p className="mb-3">{loadError}</p>
-          <Button type="button" variant="ghost" size="sm" onClick={reload}>
-            Retry
-          </Button>
-        </div>
-      )}
-
-      {!isLoading && !loadError && (
+      {!isLoading && (
         <>
           {viewMode === 'table' ? (
             <UserTable

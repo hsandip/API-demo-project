@@ -3,6 +3,7 @@ import { Navigate, Route, BrowserRouter, Routes } from 'react-router-dom'
 import { queryClient } from './lib/queryClient'
 import { AuthProvider } from './features/auth/AuthContext'
 import { ProtectedRoute } from './features/auth/ProtectedRoute'
+import { ThemeProvider } from './context/ThemeContext'
 import { LoginPage } from './pages/LoginPage'
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
@@ -25,8 +26,9 @@ function App() {
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
 
-            {/* Protected routes */}
-            <Route element={<ProtectedRoute />}>
+            {/* Protected routes — ThemeProvider sits on this layout route so the
+                theme state is shared by every page below it and survives navigation */}
+            <Route element={<ThemeProvider><ProtectedRoute /></ThemeProvider>}>
               <Route path="/dashboard" element={<MainLayout><DashboardPage /></MainLayout>} />
               <Route path="/about" element={<MainLayout><AboutPage /></MainLayout>} />
               <Route path="/blog" element={<MainLayout><BlogPage /></MainLayout>} />

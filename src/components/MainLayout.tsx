@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { Sidebar } from './Sidebar'
-import { ThemeProvider } from '../context/ThemeContext'
 
 interface MainLayoutProps {
   children: ReactNode
@@ -8,10 +7,8 @@ interface MainLayoutProps {
 
 export function MainLayout({ children }: MainLayoutProps) {
   return (
-    <ThemeProvider>
-      <Sidebar>
-        {children}
-      </Sidebar>
-    </ThemeProvider>
+    <Sidebar>
+      {children}
+    </Sidebar>
   )
 }
