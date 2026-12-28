@@ -1,5 +1,11 @@
+import { lazy, Suspense } from 'react'
 import { Button } from '@/components/ui/button'
 import { useNavigate } from 'react-router-dom'
+
+// The hands-on guides are a large set of demos, so their code loads as a separate chunk
+const BlogGuides = lazy(() =>
+  import('@/features/blog/BlogGuides').then((module) => ({ default: module.BlogGuides })),
+)
 
 interface BlogPost {
   id: number
@@ -76,6 +82,16 @@ export function BlogPage() {
           </article>
         ))}
       </div>
+
+      <Suspense
+        fallback={
+          <p role="status" className="text-sm text-muted-foreground">
+            Loading hands-on guides…
+          </p>
+        }
+      >
+        <BlogGuides />
+      </Suspense>
 
       <section className="rounded-lg border border-border bg-card p-6">
         <h2 className="text-lg font-semibold text-foreground">Subscribe to Updates</h2>
